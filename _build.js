@@ -63,8 +63,7 @@ console.log( 'ref' , ref )
 	}
 
 // clone package
-	exec( root , 'git' , 'clone' , '--no-checkout' , '--depth=1', `https://${token}:x-oauth-basic@github.com/${repository}.git` , package )
-	exec( `${root}/${package}` , 'git' , 'checkout' , ref )
+	exec( root, 'git', 'clone', '--depth=1', `-b`, ref, `https://${token}:x-oauth-basic@github.com/${repository}.git` , package )
 
 console.log( token ? `Refactor started` : `Refactor suppressed because token isn't provided` )
 if( token ) {
